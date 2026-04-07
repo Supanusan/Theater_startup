@@ -1,95 +1,86 @@
-# CineBook: Theater Booking System
+# CineBook — Professional Theater Booking System
 
-A full-stack theater ticket booking platform built with Next.js 15 App Router, BetterAuth, MongoDB/Mongoose, and PayHere integration.
-
-## Features
-- **Public**: Browse now-showing movies, view posters, timings, and prices.
-- **Users**: Register, login, select seats interactively (live unavailable seat masking), secure checkout via PayHere, and dynamic payment confirmation via polling and server-side fallback.
-- **Admin**: Dedicated dashboard to manage movies, view bookings, and generate **Daily & Monthly Sales Reports** (with print/PDF export support).
-
-## Tech Stack
-- **Framework**: Next.js 15 (App Router, Server Actions/Components)
-- **Database**: MongoDB (Mongoose ODM)
-- **Authentication**: BetterAuth (MongoDB adapter, Email/Password)
-- **Payments**: PayHere (Webhook + Server-Side Return Fallback for Local Dev)
-- **Styling**: Native CSS (Custom dark-themed design system)
+CineBook is a modern, full-stack theater booking platform built with **Next.js 16**, **MongoDB**, and **BetterAuth**. It features a secure atomic seat reservation system, integrated payments via **PayHere**, and an automated email notification system for seamless user experience.
 
 ---
 
-## Local Setup Instructions
+## 🚀 Key Features
+
+- **Atomic Seat Reservation**: Prevents double-booking using MongoDB atomic updates (`findOneAndUpdate`).
+- **Secure Ticket Verification**: Every booking generates a unique 8-character code, hashed with **bcryptjs** and stored securely in the database.
+- **Automated Email Notifications**: Users receive professional HTML emails via **Nodemailer** upon successful payment confirmation.
+- **Integrated Payments**: Seamless checkout flow with **PayHere** sandbox/production integration.
+- **Admin Dashboard**: Comprehensive administrative interface for movie management and ticket physical verification.
+- **Role-Based Access**: Secure route protection for Users and Admins using BetterAuth.
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
+- **Database**: [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
+- **Authentication**: [BetterAuth](https://better-auth.com/)
+- **Payments**: [PayHere](https://www.payhere.lk/) (MD5 signature verification)
+- **Emails**: [Nodemailer](https://nodemailer.com/)
+- **Security**: [bcryptjs](https://github.com/dcodeIO/bcrypt.js)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+
+---
+
+## ⚙️ Getting Started
 
 ### 1. Prerequisites
-- Node.js 18+ installed
-- A running MongoDB instance (local `mongodb://localhost:27017` or Atlas URL)
-- ngrok installed (for testing PayHere webhooks locally)
+- Node.js 18+ 
+- MongoDB instance (local or Atlas)
 
-### 2. Environment Variables
-Copy `.env.local` or create it in the project root:
+### 2. Environment Configuration
+Create a `.env.local` file in the root directory and configure the following variables:
 
-```env
-MONGODB_URI=mongodb://localhost:27017/theater_booking
+```bash
+# Database
+MONGODB_URI=your_mongodb_uri
 
-# OpenSSL rand -base64 32
-BETTER_AUTH_SECRET=your_super_secret_string
+# BetterAuth
+BETTER_AUTH_SECRET=your_secret
 BETTER_AUTH_URL=http://localhost:3000
 
-# See PayHere config below
+# PayHere
 PAYHERE_MERCHANT_ID=your_merchant_id
 PAYHERE_MERCHANT_SECRET=your_merchant_secret
-PAYHERE_CHECKOUT_URL=https://sandbox.payhere.lk/pay/checkout
 
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+# Email (SMTP)
+EMAIL_SERVER_HOST=smtp.your-provider.com
+EMAIL_SERVER_PORT=587
+EMAIL_SERVER_USER=your_username
+EMAIL_SERVER_PASSWORD=your_password
+EMAIL_FROM="Theater Startup" <noreply@theaterstartup.com>
 ```
 
-### 3. Install & Run
+### 3. Installation
 ```bash
-# Install dependencies
 npm install
-
-# Start the dev server
 npm run dev
 ```
-The app will be available at `http://localhost:3000`.
 
 ---
 
-## Setting Up PayHere Sandbox
+## 🎟 Administrative Verification API
 
-PayHere requires a publicly accessible webhook URL to notify your app when a payment succeeds. Since your local `localhost:3000` is hidden from the internet, you use `ngrok`.
+Admins can verify tickets at the theater entrance using the secure POST endpoint:
 
-### Step 1: Start ngrok
-In a new terminal tab, run:
-```bash
-ngrok http 3000
+**Endpoint**: `/api/admin/bookings/verify`
+**Payload**:
+```json
+{
+  "orderId": "ORD-...",
+  "code": "AB12CD34"
+}
 ```
-*Take note of the `Forwarding` URL (e.g., `https://abcdefg.ngrok-free.app`).*
 
-### Step 2: PayHere Sandbox Account
-1. Go to [PayHere Sandbox](https://sandbox.payhere.lk/) and create a merchant account.
-2. In the dashboard, copy your **Merchant ID**.
-3. Go to `Settings > Business/Merchant` in PayHere, generate a **Secret**, and copy it.
-4. Put these in your `.env.local` file under `PAYHERE_MERCHANT_ID` and `PAYHERE_MERCHANT_SECRET`.
-
-### Step 3: Configure Domains
-In PayHere settings, add `localhost` (or your ngrok URL domain) to the Allowed Domains.
-
-### Step 4: Webhook / App URL configuration
-Update `.env.local` to use your ngrok URL for BetterAuth and Next Public App URL:
-```env
-BETTER_AUTH_URL=https://abcdefg.ngrok-free.app
-NEXT_PUBLIC_APP_URL=https://abcdefg.ngrok-free.app
-```
-Restart `npm run dev` after changing the `.env.local` file. 
-
-When a user initiates checkout, the app automatically generates the `notify_url` based on `NEXT_PUBLIC_APP_URL` and sends it to PayHere, so webhook callbacks will route successfully to your local machine!
+This endpoint uses `bcryptjs.compare()` to validate the plain-text code provided by the user against the salted hash stored in the database.
 
 ---
 
-## Creating an Admin
+## 📄 License
 
-By default, BetterAuth creates standard users. To test the admin functionality:
-1. Register a new user normally via the UI (`/register`).
-2. Open your MongoDB GUI (like MongoDB Compass) or use Mongo Shell.
-3. Find your user document in the `user` collection created by BetterAuth.
-4. Add or update the `role` field to be exactly the string `"admin"`.
-5. Log back into the app using that account. You will now see the "Admin Panel" link in the navbar.
+This project is open-source and available under the [MIT License](LICENSE).
