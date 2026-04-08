@@ -22,7 +22,7 @@ export async function GET(request, { params }) {
 
     await connectDB();
 
-    // Find all bookings for this movie + showtime that are pending or paid
+    // 1. Find all bookings for this movie + showtime that are pending or paid
     const bookings = await Booking.find({
       movieId: id,
       showtimeId,
@@ -31,10 +31,15 @@ export async function GET(request, { params }) {
       .select("seats")
       .lean();
 
-    // Flatten the array of seat arrays into a single array
     const bookedSeats = bookings.flatMap((b) => b.seats);
 
-    return NextResponse.json({ bookedSeats }, { status: 200 });
+    // 2. Find admin-blocked seats from the Movie document
+    const Movie = (await import("@/models/Movie")).default;
+    const movie = await Movie.findById(id).select("showtimes").lean();
+    const showtime = movie?.showtimes.find(st => st._id.toString() === showtimeId);
+    const blockedAdminSeats = showtime?.blockedSeats || [];
+
+    return NextResponse.json({ bookedSeats, blockedAdminSeats }, { status: 200 });
   } catch (error) {
     console.error(`[GET /api/movies/:id/seats]`, error);
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });

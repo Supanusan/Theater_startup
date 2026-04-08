@@ -11,6 +11,8 @@ const ShowtimeSchema = new Schema(
   {
     time: { type: String, required: true },
     availableSeats: { type: Number, required: true, min: 0 },
+    totalSeats: { type: Number, required: true, default: 60 },
+    blockedSeats: { type: [Number], default: [] },
     price: { type: Number, required: true, min: 0 },
   },
   { _id: true }

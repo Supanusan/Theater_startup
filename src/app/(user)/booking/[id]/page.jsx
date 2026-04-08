@@ -12,7 +12,7 @@ import Image from "next/image";
 import SeatGrid from "@/components/SeatGrid";
 
 // Hardcoded for demo; in a real app, this comes from the Theater structure
-const TOTAL_SEATS = 60;
+// const TOTAL_SEATS = 60; // REMOVED: Now using showtime.totalSeats
 
 function BookingContent() {
   const { id: movieId } = useParams();
@@ -23,6 +23,7 @@ function BookingContent() {
   const [movie, setMovie] = useState(null);
   const [showtime, setShowtime] = useState(null);
   const [bookedSeats, setBookedSeats] = useState([]);
+  const [blockedAdminSeats, setBlockedAdminSeats] = useState([]);
   const [selectedSeats, setSelectedSeats] = useState([]);
   
   const [loading, setLoading] = useState(true);
@@ -52,8 +53,10 @@ function BookingContent() {
         if (seatsRes.ok) {
           const seatsData = await seatsRes.json();
           setBookedSeats(seatsData.bookedSeats || []);
+          setBlockedAdminSeats(seatsData.blockedAdminSeats || []);
         } else {
           setBookedSeats([]);
+          setBlockedAdminSeats([]);
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "An unknown error occurred");
@@ -157,8 +160,9 @@ function BookingContent() {
         {/* Seat selection */}
         <div className="card card-body">
           <SeatGrid
-            totalSeats={TOTAL_SEATS}
+            totalSeats={showtime.totalSeats || 60}
             bookedSeats={bookedSeats}
+            blockedAdminSeats={blockedAdminSeats}
             selectedSeats={selectedSeats}
             onSeatToggle={handleSeatToggle}
           />
