@@ -79,7 +79,7 @@ export default function AdminMoviesPage() {
                 <td>{movie.showtimes.length} scheduled</td>
                 <td className="text-muted">{new Date(movie.createdAt).toLocaleDateString()}</td>
                 <td style={{ textAlign: "right" }}>
-                  <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
+                  <div className="flex-actions">
                     <Link href={`/admin/movies/${movie._id}/edit`} className="btn btn-ghost btn-sm">Edit</Link>
                     <button onClick={() => handleDelete(movie._id, movie.title)} className="btn btn-danger btn-sm">Delete</button>
                   </div>

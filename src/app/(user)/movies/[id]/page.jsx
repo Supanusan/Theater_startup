@@ -26,14 +26,7 @@ export default async function MovieDetailPage({
 
   return (
     <div className="container" style={{ maxWidth: "900px" }}>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "220px 1fr",
-          gap: "2rem",
-          alignItems: "flex-start",
-        }}
-      >
+      <div className="movie-detail-layout">
         {/* Poster */}
         <div style={{ position: "relative", aspectRatio: "2/3", borderRadius: "12px", overflow: "hidden", flexShrink: 0 }}>
           <Image

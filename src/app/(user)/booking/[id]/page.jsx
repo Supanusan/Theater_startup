@@ -155,7 +155,7 @@ function BookingContent() {
       
       {error && <div className="alert alert-error">{error}</div>}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: "2rem", alignItems: "start" }}>
+      <div className="booking-layout">
         
         {/* Seat selection */}
         <div className="card card-body">
@@ -169,7 +169,7 @@ function BookingContent() {
         </div>
 
         {/* Summary */}
-        <div className="card card-body" style={{ position: "sticky", top: "100px" }}>
+        <div className="card card-body booking-summary-card" style={{ position: "sticky", top: "100px" }}>
           <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "1rem" }}>Booking Summary</h3>
           
           <div style={{ display: "flex", gap: "1rem", marginBottom: "1.5rem" }}>

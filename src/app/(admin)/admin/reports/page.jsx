@@ -78,7 +78,7 @@ export default function ReportsPage() {
         </div>
 
         <div className="card card-body no-print" style={{ marginBottom: "1.5rem" }}>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "flex-end" }}>
+          <div className="report-filters">
             <div>
               <label style={{ display: "block", fontSize: "0.8rem", color: "var(--color-text-muted)", marginBottom: "0.4rem" }}>
                 Report Type

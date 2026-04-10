@@ -7,10 +7,12 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useSession, signOut } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 
 export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { data: session } = useSession();
   const router = useRouter();
 
@@ -18,9 +20,13 @@ export default function Navbar() {
 
   const handleSignOut = async () => {
     await signOut();
+    setIsMenuOpen(false);
     router.push("/");
     router.refresh();
   };
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <nav className="navbar">
@@ -31,8 +37,8 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation links */}
-        <ul className="navbar-links">
-          <li>
+        <ul className={`navbar-links ${isMenuOpen ? "active" : ""}`}>
+          <li onClick={closeMenu}>
             <Link href="/movies" id="nav-movies">Movies</Link>
           </li>
 
@@ -40,15 +46,15 @@ export default function Navbar() {
             <>
               {isAdmin ? (
                 <>
-                  <li>
+                  <li onClick={closeMenu}>
                     <Link href="/admin" id="nav-admin">Admin Panel</Link>
                   </li>
-                  <li>
+                  <li onClick={closeMenu}>
                     <Link href="/admin/reports" id="nav-reports">Reports</Link>
                   </li>
                 </>
               ) : (
-                <li>
+                <li onClick={closeMenu}>
                   <Link href="/my-bookings" id="nav-my-bookings">My Bookings</Link>
                 </li>
               )}
@@ -64,12 +70,12 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <li>
+              <li onClick={closeMenu}>
                 <Link href="/login" className="btn btn-ghost btn-sm" id="nav-login">
                   Sign In
                 </Link>
               </li>
-              <li>
+              <li onClick={closeMenu}>
                 <Link href="/register" className="btn btn-primary btn-sm" id="nav-register">
                   Sign Up
                 </Link>
@@ -77,6 +83,16 @@ export default function Navbar() {
             </>
           )}
         </ul>
+
+        {/* Mobile Toggle */}
+        <button 
+          className="navbar-toggle" 
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? "✕" : "☰"}
+        </button>
       </div>
     </nav>
   );

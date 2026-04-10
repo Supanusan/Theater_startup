@@ -124,7 +124,7 @@ export default function MovieForm({ initialData }) {
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "1.5rem" }}>
           {showtimes.map((st, i) => (
-            <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr 100px 100px 120px auto", gap: "1rem", alignItems: "end", background: "var(--color-surface-2)", padding: "1rem", borderRadius: "8px" }}>
+            <div key={i} className="showtime-row">
               
               <div>
                 <label className="form-label" style={{ fontSize: "0.75rem" }}>Date & Time</label>

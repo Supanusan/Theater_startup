@@ -432,3 +432,190 @@ tr:hover td { background: var(--color-surface-2); }
   box-shadow: var(--shadow-card);
 }
 
+/* ── Responsive breakpoints ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+  }
+
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .main-content {
+    padding: var(--spacing-lg) 0;
+  }
+
+  /* Navbar Mobile Adjustment */
+  .navbar-inner {
+    gap: var(--spacing-sm);
+  }
+
+  /* Hide default links on mobile - will be handled by toggle */
+  .navbar-links {
+    display: none; /* Hidden by default on mobile */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+    z-index: 10;
+  }
+
+  .navbar-links.active {
+    display: flex; /* Shown when active class is applied */
+  }
+
+  .navbar-toggle {
+    display: block !important;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: var(--spacing-2xl) var(--spacing-md);
+  }
+
+  /* Grids */
+  .movies-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  /* Forms & Buttons */
+  .btn-lg {
+    width: 100%;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Auth Card */
+  .auth-card {
+    padding: var(--spacing-xl);
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Seat Grid */
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 0.6rem;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr !important;
+    gap: var(--spacing-lg) !important;
+  }
+
+  .booking-summary-card {
+    position: static !important;
+  }
+
+  .showtime-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .report-filters {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .movie-detail-layout {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+
+  .movie-detail-layout > div:first-child {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .movies-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .seat-legend {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) !important;
+    justify-content: flex-start !important;
+  }
+
+  .legend-item {
+    font-size: 0.75rem;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* ── Booking Layout ──────────────────────────────────────────────────────── */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ── Admin Layouts ────────────────────────────────────────────────────────── */
+.showtime-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 100px 120px auto;
+  gap: 1rem;
+  align-items: flex-end;
+  background: var(--color-surface-2);
+  padding: 1rem;
+  borderRadius: 8px;
+}
+
+.report-filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.flex-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .flex-actions {
+    justify-content: flex-start;
+  }
+}
+
+.movie-detail-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* ── Navbar Toggle (Hidden by default) ─────────────────────────────────── */
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+}
